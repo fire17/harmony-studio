@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Harmony Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111215">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Harmony Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="apple.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="top">
+  <button class="logo" data-page="studio" dir="ltr"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 15v6M11 8v20M18 4v28M25 11v14M32 15v6" /></svg>Harmony</button>
+  <nav>
+   <button data-page="studio"><i data-icon="sliders"></i><span data-t="studio"></span></button>
+   <button data-page="library"><i data-icon="library"></i><span data-t="library"></span></button>
+   <button data-page="storage"><i data-icon="disk"></i><span data-t="storage"></span></button>
+  </nav>
+  <div class="tools"><button id="install" class="subtle" aria-label="Install Harmony" hidden><i data-icon="download"></i><span data-t="install"></span></button><button id="lang"></button><button id="help" class="circle" aria-label="Help"><i data-icon="help"></i></button></div>
+ </div>
+</header>
+<main>
+ <section id="studio">
+  <div id="welcome">
+   <div id="drop">
+    <canvas id="art" aria-hidden="true"></canvas>
+    <div class="intro">
+     <div class="kicker"><i data-icon="chip"></i><span data-t="local"></span></div>
+     <h1 data-t="title"></h1>
+     <p data-t="intro"></p>
+     <div class="actions"><button class="primary" data-add><i data-icon="plus"></i><span data-t="choose"></span></button><button class="secondary" id="getApp" data-t="getApp" hidden></button><button class="secondary" id="online" hidden><i data-icon="search"></i><span data-t="search"></span></button></div>
+     <small data-t="formats"></small><small id="setupSize" data-t="setupSize"></small>
+    </div>
+   </div>
+   <div class="quality"><div class="words"><b data-t="quality"></b><small id="qualityHint"></small></div>
+    <select id="quality" aria-label="Studio playback"><option value="kim" data-t="studioMode"></option><option value="only" data-t="studioOnly"></option></select>
+   </div>
+   <div class="sessionCard">
+    <button class="sessionLead" id="sessionStart"><i data-icon="record"></i><span><b data-t="sing"></b><small data-t="singHint"></small></span></button>
+    <button class="secondary" id="pack"><i data-icon="library"></i><span data-t="pack"></span></button>
+   </div>
+   <div class="between heading"><h2 data-t="recent"></h2><button class="link" data-page="library"><span data-t="see"></span><i data-icon="right"></i></button></div>
+   <div id="recent"></div>
+  </div>
+  <div id="deck" hidden>
+   <div class="between heading"><button id="home" class="subtle"><i data-icon="left"></i><span data-t="studio"></span></button>
+   <div class="actions"><button class="secondary" data-add><i data-icon="plus"></i><span data-t="new"></span></button><button id="save" class="primary"><i data-icon="download"></i><span data-t="export"></span></button></div></div>
+   <div class="transport surface">
+    <div class="between"><div class="meta"><h1 id="name" dir="auto"></h1><span id="subtitle"></span></div><button class="circle" id="cancel" aria-label="Cancel separation" hidden><i data-icon="x"></i></button></div>
+    <button id="again" class="secondary" data-t="again" hidden></button>
+    <div id="progress" aria-live="polite" hidden><div class="between"><span id="phase"></span><span id="percent"></span></div><progress max="1"></progress></div>
+    <div class="wave" dir="ltr"><canvas id="wave" aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek"></div>
+    <div class="between clocks" dir="ltr"><span id="elapsed">0:00</span><span id="duration"></span></div>
+    <div class="playbar" dir="ltr">
+     <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option selected value="1">1.0×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+     <div class="actions"><button id="back" aria-label="Back five seconds"><i data-icon="back"></i></button><button id="play" aria-label="Play"><i data-icon="play"></i></button><button id="forward" aria-label="Forward five seconds"><i data-icon="forward"></i></button></div>
+     <button id="loop" aria-label="A B loop">A–B</button>
+    </div>
+   </div>
+   <div class="between heading mixhead"><h2 data-t="mixer"></h2><div class="actions"><button class="secondary" id="karaoke" data-t="karaoke"></button><button class="subtle" id="reset" data-t="reset"></button></div></div>
+   <div id="channels"></div>
+   <iframe id="workspace" title="Harmony" allow="microphone; autoplay" hidden></iframe>
+  </div>
+ </section>
+ <section id="library" hidden>
+  <div class="between heading"><h1 data-t="library"></h1><button class="primary" data-add><i data-icon="plus"></i><span data-t="new"></span></button></div>
+  <div class="filters"><input type="search" id="filter" aria-label="Search library" data-placeholder="find"><select id="sort" aria-label="Sort library"><option value="new" data-t="newest"></option><option value="title" data-t="az"></option><option value="large" data-t="largest"></option></select></div>
+  <div id="tracks"></div>
+ </section>
+ <section id="storage" hidden>
+  <div class="between heading"><h1 data-t="storage"></h1><button class="secondary" id="persist" data-t="persist"></button></div>
+  <div class="surface sizes"><div class="kicker" data-t="used"></div><strong id="size"></strong><div id="breakdown"></div><p id="quota"></p><p id="engineSize" data-t="engine"></p><button id="offlineSetup" hidden class="secondary" data-t="offlineSetup"></button><p data-t="rule"></p></div>
+  <div class="between heading"><h2 data-t="manage"></h2><button id="delete" class="danger" disabled><i data-icon="trash"></i><span data-t="remove"></span></button></div>
+  <div id="manage"></div>
+   <section id="performanceStorage" hidden><h2 class="heading" data-t="starter"></h2><div id="extras"></div></section>
+ </section>
+ <footer><span><i data-icon="shield"></i><span id="offline" data-t="private"></span></span><button id="pro" class="link" hidden data-t="pro"></button><span dir="ltr">Harmony 2.8</span></footer>
+</main>
+<dialog id="dialog"><div class="between"><h2 id="dlgtitle"></h2><button class="circle" id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="dlgbody"></div></dialog>
+<input type="file" id="file" hidden accept="audio/*,.mp3,.wav,.flac,.aac,.m4a,.ogg,.opus,.mp4,.webm">
+<div id="toast" hidden role="status"></div>
+<script src="platform.js"></script><script type="module" src="app.js"></script>
+</body>
+</html>

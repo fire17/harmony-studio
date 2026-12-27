@@ -1,0 +1,21 @@
+Harmony Studio 2.8 • Model setup
+Studio uses Kim's Mel-Band RoFormer and BS-Roformer-SW.
+The Studio model weights are fetched from public checkpoint mirrors on first use.
+Each range is verified before use. No recording is sent to the model providers.
+The checkpoints remain subject to the rights and terms of their respective authors.
+
+Kimberley Jensen · vocals_mel_band_roformer.ckpt
+https://github.com/KimberleyJensen/Mel-Band-Roformer-Vocal-Model
+SHA-256 87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e
+
+BS-Roformer-SW.ckpt
+https://github.com/nomadkaraoke/python-audio-separator/releases/tag/model-configs
+SHA-256 24e7d35ee9c64415673d3fd33e06a67cac2c103c5df6267ba1576459c775916e
+
+Mirrors
+https://huggingface.co/lainlives/audio-separator-models
+https://huggingface.co/Eddycrack864/audio-separator-models
+
+Player adapted from Natan's Harmony. See session/LICENSES.txt.
+Find lyrics uses LRCLIB only when you request it.
+https://lrclib.net/

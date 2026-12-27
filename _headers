@@ -1,0 +1,10 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+/*.mjs
+  Content-Type: text/javascript
+/engine/*.wasm
+  Content-Type: application/wasm
+/sw.js
+  Cache-Control: no-cache
