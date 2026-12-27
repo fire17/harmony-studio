@@ -1,0 +1,37 @@
+Harmony Studio • lossless model pack 1
+
+Kimberley Jensen's Mel-Band RoFormer vocal model
+https://huggingface.co/KimberleyJSN/melbandroformer/tree/ac9b0614ab3cd7f77219e18ba494dfd93956c348
+SHA-256 of MelBandRoformer.ckpt
+87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e
+
+BS-Roformer-SW instrument model
+https://huggingface.co/Eddycrack864/audio-separator-models/tree/56fc5c59fe52faeeb3f964067640ce3580b31b09/roformers
+https://huggingface.co/Noshibest/BS-Roformer-SW
+SHA-256 of BS-Roformer-SW.ckpt
+24e7d35ee9c64415673d3fd33e06a67cac2c103c5df6267ba1576459c775916e
+
+The model repositories identify these weights as MIT. The model parameters
+are stored in a lossless representation. No training data, songs, lyrics,
+recordings, or executable Python checkpoint files are included.
+
+MIT License
+Copyright (c) Kimberley Jensen and the respective BS-Roformer-SW authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
