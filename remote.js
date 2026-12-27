@@ -11,7 +11,7 @@ const checkpoint=(()=>{
  const specs=new Map();
  for(const [net,model] of Object.entries(CHECKPOINTS))model.chunks.forEach((chunk,i)=>{
   const path=url(net,i);
-  specs.set(path,{net,chunk,file:model.file});
+  specs.set(path,{net,chunk,file:model.file,name:net+'-'+i+'.hmc'});
   models['engine/cloud/'+net+'/'+i]=[chunk[5],chunk[4]];
  });
  async function check(data,want){
@@ -33,8 +33,28 @@ const checkpoint=(()=>{
   }
   return out.buffer;
  }
+ const supplemental='https://raw.githubusercontent.com/fire17/harmony-studio/fbb6a366df6264a27409846fedc60912a20fde79/';
+ async function decode(key,bytes){
+  const {name,net,chunk}=specs.get(key);
+  const [,,,size,hash]=DELIVERY.parts[name];
+  if(bytes.byteLength!==size)throw Error('Incomplete model download');
+  await check(bytes,hash);
+  const data=unpackModel(new Uint8Array(bytes),net,chunk[5]);
+  await check(data,chunk[4]);
+  return data;
+ }
  async function receive(key){
-  const {net,chunk,file}=specs.get(key);
+  const {net,chunk,file,name}=specs.get(key);
+  const root='https://harmony.akeyo.io/';
+  const address=DELIVERY.parts[name][0]==='raw'?supplemental+name:root+'models/'+name;
+  const abort=new AbortController(),limit=setTimeout(()=>abort.abort(),90000);
+  try{
+   const compressed=await fetch(address,{signal:abort.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+   if(compressed.ok)return await decode(key,await compressed.arrayBuffer());
+  }catch{/* A missing or damaged part is recoverable from the pinned upstream checkpoint. */}
+  finally{clearTimeout(limit);}
+  // Source fallback retains the same per-chunk output digest as the compact model.
+
   const [start,end,,hash,packedHash]=chunk;
   let error;
   for(let attempt=0;attempt<3;attempt++){
@@ -102,6 +122,24 @@ const checkpoint=(()=>{
   }
   return map;
  }
- return {specs,prepare,request,weights,convert};
+ async function install(files,notify){
+  const chosen=Array.from(files);
+  const names=chosen.map(f=>Object.keys(DELIVERY.files).find(n=>DELIVERY.files[n][0]===f.size));
+  if(names.some(n=>!n)||new Set(names).size!==names.length)throw Error('Incorrect model file');
+  const store=await cache();
+  const total=chosen.reduce((n,f)=>n+f.size,0);
+  let done=0;
+  for(const [key,{name}] of specs){
+   const [,file,start,size]=DELIVERY.parts[name],index=names.indexOf(file);
+   if(index<0)continue;
+   const bytes=await chosen[index].slice(start,start+size).arrayBuffer();
+   const data=await decode(key,bytes);
+   await store.put(key,new Response(data));
+   done+=size;notify(done,total);
+  }
+  const saved=new Set((await store.keys()).map(r=>r.url));
+  return [...specs.keys()].every(k=>saved.has(k));
+ }
+ return {specs,prepare,request,weights,install};
 })();
 

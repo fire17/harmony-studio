@@ -1,8 +1,9 @@
-importScripts('engine-index.js','layout.js','remote.js');
-const VERSION='harmony-browser-v280-r5';
-const shell=['engine-index.js','layout.js','remote.js','./','index.html','platform.js','icon.svg','icon192.png','icon512.png','apple.png','manifest.webmanifest','app.js','quick.js','ui.js','audio.js','original.js','mixer.js','library.js','worker.js','studio-worker.js','kim-gpu.js','kim.js','style.css',
+importScripts('engine-index.js','layout.js','delivery.js','codec.js','remote.js');
+const VERSION='harmony-browser-v290-r1';
+const shell=['engine-index.js','layout.js','delivery.js','codec.js','remote.js','./','index.html','platform.js','icon.svg','icon192.png','icon512.png','apple.png','manifest.webmanifest','app.js','quick.js','ui.js','audio.js','original.js','mixer.js','library.js','worker.js','studio-worker.js','kim-gpu.js','kim.js','style.css',
  ...['models','onnxruntime','onnxruntime-notices'].map(x=>'licenses/'+x+'.txt')];
-shell.push("session/speech.js","session/vendor/speech-runtime.js","session/vendor/transformers.js","session/vendor/transformers-LICENSE.txt");
+shell.push('model-import.js','licenses/model-pack.txt');
+shell.push("session/speech.js" ,"session/vendor/speech-runtime.js","session/vendor/transformers.js","session/vendor/transformers-LICENSE.txt");
 shell.push("session/archive.js",...["session/LICENSES.txt", "session/analyse.js", "session/app.js", "session/clean.js", "session/connect.js", "session/fx-worklet.js", "session/pitch.js", "session/player.html", "session/practice-pitch.js", "session/practice-worklet.js", "session/rec-worklet.js", "session/store.js", "session/stretch-worklet.js", "session/style.css", "session/vendor/ogg-opus-decoder.min.js", "session/voice.js", "session/web-bridge.js"]);
 
 shell.push('preview.js','preview/runtime.js','preview/model.bin','preview/net.wasm','preview/worker.js');

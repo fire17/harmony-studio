@@ -71,12 +71,16 @@
  </section>
  <section id="storage" hidden>
   <div class="between heading"><h1 data-t="storage"></h1><button class="secondary" id="persist" data-t="persist"></button></div>
-  <div class="surface sizes"><div class="kicker" data-t="used"></div><strong id="size"></strong><div id="breakdown"></div><p id="quota"></p><p id="engineSize" data-t="engine"></p><button id="offlineSetup" hidden class="secondary" data-t="offlineSetup"></button><p data-t="rule"></p></div>
+  <div class="surface sizes"><div class="kicker" data-t="used"></div><strong id="size"></strong><div id="breakdown"></div><p id="quota"></p><p id="engineSize" data-t="engine"></p><button id="offlineSetup" hidden class="secondary" data-t="offlineSetup"></button><button id="modelImport" class="secondary" data-t="modelImport"></button>
+  <input id="modelFiles" type="file" accept=".hmodel" multiple hidden>
+  <p id="modelStatus" role="status" hidden></p>
+  <p><a id="getModels" href="https://github.com/fire17/harmony-studio/releases/tag/models-v1" target="_blank" rel="noopener noreferrer" data-t="getModels"></a></p>
+  <p data-t="rule"></p></div>
   <div class="between heading"><h2 data-t="manage"></h2><button id="delete" class="danger" disabled><i data-icon="trash"></i><span data-t="remove"></span></button></div>
   <div id="manage"></div>
    <section id="performanceStorage" hidden><h2 class="heading" data-t="starter"></h2><div id="extras"></div></section>
  </section>
- <footer><span><i data-icon="shield"></i><span id="offline" data-t="private"></span></span><button id="pro" class="link" hidden data-t="pro"></button><span dir="ltr">Harmony 2.8</span></footer>
+ <footer><span><i data-icon="shield"></i><span id="offline" data-t="private"></span></span><button id="pro" class="link" hidden data-t="pro"></button><span dir="ltr">Harmony 2.9</span></footer>
 </main>
 <dialog id="dialog"><div class="between"><h2 id="dlgtitle"></h2><button class="circle" id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="dlgbody"></div></dialog>
 <input type="file" id="file" hidden accept="audio/*,.mp3,.wav,.flac,.aac,.m4a,.ogg,.opus,.mp4,.webm">

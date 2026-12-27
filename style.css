@@ -184,3 +184,5 @@ dialog::backdrop{background:#06070bb3;backdrop-filter:blur(8px)}
 #dlgbody .installSteps{line-height:1.5;margin:0;color:#dfdfe8}
 #dlgbody .installNote{line-height:1.5;color:#b7b5cb}
 @media(max-width:480px){.intro .actions button{padding-inline:14px;font-size:15px}.intro .actions{gap:8px}}
+
+#getModels{color:var(--lime);text-decoration:none}#getModels:hover{text-decoration:underline}#modelImport{margin-block:6px}

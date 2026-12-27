@@ -661,10 +661,33 @@ $('online').onclick=()=>{
  };
  show();input.focus();
 };
+$('modelImport').onclick=()=>$('modelFiles').click();
+$('modelFiles').onchange=()=>{
+ const files=Array.from($('modelFiles').files);$('modelFiles').value='';
+ if(!files.length)return;
+ if(job||$('offlineSetup').disabled){toast(t('changing'));return;}
+ const status=$('modelStatus'),worker=new Worker('./model-import.js');
+ status.hidden=false;status.textContent=t('modelImport')+' · 0%';
+ $('modelImport').disabled=$('offlineSetup').disabled=true;
+ function finish(text){
+  worker.terminate();status.textContent=text;
+  $('modelImport').disabled=$('offlineSetup').disabled=false;
+  navigator.serviceWorker?.controller?.postMessage('inventory');
+ }
+ worker.onerror=()=>finish(t('modelFailed'));
+ worker.onmessage=({data})=>{
+  if(data.progress!=null)status.textContent=t('modelImport')+' · '+data.progress+'%';
+  else{
+   if(data.ready)$('setupSize').hidden=true;
+   finish(t(data.failed?'modelFailed':data.ready?'modelSaved':'modelPartial'));
+  }
+ };
+ worker.postMessage(files);
+};
 function help(){
  const nodes=[t('guide'),t('keys'),t(nativeStudio?'localEngine':'shell')].map(x=>el('p','',x));
  if(!native&&!flags.desktop)nodes.push(el('p','',t('installInfo')));
- for(const [name,file] of [['Kim · BS-Roformer-SW','models'],['ONNX Runtime','onnxruntime'],['Third-party notices','onnxruntime-notices']]){
+ for(const [name,file] of [['Kim · BS-Roformer-SW','models'],['Model licenses','model-pack'],['ONNX Runtime','onnxruntime'],['Third-party notices','onnxruntime-notices']]){
   nodes.push(btn('subtle',name,safe(async()=>{
     const text=await (await fetch('licenses/'+file+'.txt')).text();
     dialog(name,el('pre','notice',text),btn('secondary',t('help'),help));
@@ -693,7 +716,7 @@ function installPanel(){
  nodes.push(el('b','',text('Desktop downloads','הורדה למחשב')));
  const platforms=[['Mac','macOS · Intel & Apple silicon'],['Windows','Windows · x64 & ARM64'],['Linux','Linux · x64 & ARM64']];
  for(const [key,label] of platforms){
-  const link=el('a','download',label);link.append(icon('download'));link.href='https://github.com/fire17/harmony-studio/releases/download/v2.8.0/Harmony-'+key+'.zip';link.download='Harmony-'+key+'.zip';nodes.push(link);
+  const link=el('a','download',label);link.append(icon('download'));link.href='https://github.com/fire17/harmony-studio/releases/download/v2.9.0/Harmony-'+key+'.zip';link.download='Harmony-'+key+'.zip';nodes.push(link);
  }
  nodes.push(el('small','installNote',text('Unzip the folder and run Harmony. These desktop builds are unsigned or ad hoc signed. Your system may show a warning. Desktop search uses locally installed TYT and FFmpeg.','חלצו את התיקייה והפעילו את Harmony. ייתכן שתוצג אזהרת חתימה. לחיפוש במחשב נדרשים TYT ו־FFmpeg.')));
  dialog(t('getApp'),...nodes);
@@ -719,7 +742,7 @@ async function setup(){
    const button=$('offlineSetup');
    navigator.serviceWorker.addEventListener('message',({data})=>{
     if(data==='offline'){
-     $('offline').textContent=t('offline');button.hidden=true;$('setupSize').hidden=true;
+     $('offline').textContent=t('offline');button.disabled=false;button.hidden=true;$('setupSize').hidden=true;
     }else if(data==='incomplete'){
      $('offline').textContent=t('cacheFailed');button.disabled=false;button.hidden=false;
     }else if(data.type==='loading'||data.type==='storage'){
@@ -738,7 +761,7 @@ async function setup(){
  }
 }
 const api=Object.freeze({
- version:'2.8.0',rehearse,list:db.songs,importFile:importAudio,
+ version:'2.9.0',rehearse,list:db.songs,importFile:importAudio,
  state:()=>({processing:!!job,track:current?.id,parts:current?partsOf(current):[],engine:current?.engine,playing:incoming?.playing??player()?.E.playing??mix.playing,seconds:incoming?.position??(player()?.E.ready?player().posSec():mix.time),readyBlocks:mix.ready,instrumentPreviewBlocks:job?mix.bandReady+mix.drafts.size:0,studioPreviewBlocks:job?mix.bandReady:0,quickBlocks:[...mix.drafts.keys()],preview:!!job&&!!(mix.preview||mix.bandReady||mix.drafts.size),stage:job?$('phase').textContent:current?'ready':'idle'}),
  open:async id=>{const s=await db.find(id);if(!s)throw Error('Not found');return openSaved(s);},
  cancel:()=>job?.abort(),exportWav:part=>{

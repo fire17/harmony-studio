@@ -1,4 +1,4 @@
-importScripts('engine-index.js','layout.js','remote.js','engine/ort.wasm.min.js','kim-gpu.js','kim.js');
+importScripts('engine-index.js','layout.js','delivery.js','codec.js','remote.js','engine/ort.wasm.min.js','kim-gpu.js','kim.js');
 const cores=navigator.hardwareConcurrency||2;
 const resources=navigator.deviceMemory||(/Android|iPhone|iPad/.test(navigator.userAgent)?3:6);
 const parallel=cores>=6&&resources>=6;

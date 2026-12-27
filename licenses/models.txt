@@ -1,6 +1,6 @@
-Harmony Studio 2.8 • Model setup
+Harmony Studio 2.9 • Model setup
 Studio uses Kim's Mel-Band RoFormer and BS-Roformer-SW.
-The Studio model weights are fetched from public checkpoint mirrors on first use.
+Models are loaded from Harmony’s verified lossless pack. On failure the original checkpoint mirrors provide matching parts. See model-pack.txt for licenses.
 Each range is verified before use. No recording is sent to the model providers.
 The checkpoints remain subject to the rights and terms of their respective authors.
 
